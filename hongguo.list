@@ -1,0 +1,40 @@
+# HongGuo (红果短剧) AdBlock - Quantumult X
+# 拦截红果短剧的穿山甲广告 SDK、广告素材签名域与埋点上报
+# 红果是字节跳动产品, 广告走自家穿山甲 (Pangle) SDK, 与抖音同源
+# 域名清单交叉验证自社区规则: k6nfmm7dbr-commits/hongguo-lite 及番茄小说系去广告规则
+# 编写日期: 2026-12-14
+# 引用方式 ([filter_remote], 必须排在 ChinaMax/国内直连规则之前, 否则 snssdk/zijieapi 会先被直连放行):
+# https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/hongguo.list, tag=红果短剧去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
+# 注意: 红果是「免费看剧 + 广告」模式, 拦广告后「看广告得金币/解锁」类入口可能异常, 介意的话注释掉穿山甲那几行
+#
+# 进阶 (可选, 需 MITM): 红果自己的 API 也会下发广告 (*.snssdk.com/api/ad/), 域名层拦不掉, 需加复写:
+# [rewrite_local]
+# ^https:\/\/[^\/]*\.snssdk\.com\/api\/ad\/ url reject-200
+# ^https:\/\/[^\/]*pangolin-sdk-toutiao[^\/]*\/api\/ad\/union\/sdk\/ url reject-200
+# [mitm] hostname 追加: *.snssdk.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com
+# 警告: *.snssdk.com 是字节 App 主 API 域, 若红果启用证书固定会导致打不开/转圈, 遇到就删掉复写与 MITM, 只用本文件
+
+# 穿山甲 / Pangle 广告 SDK (关键词覆盖 pangolin-sdk-toutiao{,-b,1}.com、pangolin-dsp-toutiao{,-b}.com 等)
+host-keyword, pangolin
+host-suffix, pglstatp-toutiao.com
+host-suffix, pglstatp-toutiao-b.com
+host-suffix, pangle.io
+
+# 广告素材签名域 (p3/p6/p9-ad-sign.byteimg.com)
+host-keyword, -ad-sign.byteimg.com
+
+# 广告跳转落地页
+host, zlink.ugsdk.cn
+
+# 字节广告 API 子域 (ads3-normal / ads5-normal.zijieapi.com 等, 只拦 ads 前缀, 不碰主域)
+host-regex, ^ads[0-9]+-normal\.zijieapi\.com$
+
+# 埋点 / 上报 (介意可注释掉)
+host, mon.toutiaocloud.net
+host, mon.toutiaocloud.com
+host, i.snssdk.com
+host, i-lq.snssdk.com
+host, is.snssdk.com
+host, is-lq.snssdk.com
+host-keyword, applog.fqnovel.com
+host-keyword, -misc.fqnovel.com
