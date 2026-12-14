@@ -1,0 +1,1021 @@
+# ProxyLite - Quantumult X
+# 国外网站/IP合集（精简版）
+# 上游源: blackmatrix7/ios_rule_script (rule/QuantumultX/ProxyLite/ProxyLite.list), 上游更新 2026-10-26 04:17:17
+# 对应 kelee 规则: https://rule.kelee.one/Loon/ProxyLite.lsr (该站拦截自动化访问, 本文件由上游源重建)
+# 重建日期: 2026-12-14; 已去除内嵌策略名, IP 规则已加 no-resolve
+# 规则统计: 共 1012 条 (host 24, host-keyword 20, host-suffix 869, ip-cidr 89, ip6-cidr 4, user-agent 6)
+# 引用方式 ([filter_remote], opt-parser=false):
+# https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/ProxyLite.list, tag=ProxyLite, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
+# 补充域名: muse.ai, meta.ai, ecto1.ai, hatch.club, openai.com, chatgpt.com, anthropic.com, claude.ai
+host, addons.mozilla.org
+host, amp-api.podcasts.apple.com
+host, api.msn.com
+host, api.waqi.info
+host, aqi.aqicn.org
+host, assets.msn.com
+host, assets1.xboxlive.com
+host, assets2.xboxlive.com
+host, az416426.vo.msecnd.net
+host, az668014.vo.msecnd.net
+host, beta.music.apple.com
+host, books.apple.com
+host, cdp.cloud.unity3d.com
+host, clubhouse.pubnubapi.com
+host, copilot.microsoft.com
+host, github-api.arkoselabs.com
+host, lab.skk.moe
+host, location.microsoft.com
+host, login.microsoftonline.com
+host, ocsp.int-x3.letsencrypt.org
+host, search.yahoo.co.jp
+host, self.events.data.microsoft.com
+host, tv.apple.com
+host, wego.here.com
+host-suffix, 1password.com
+host-suffix, 4everproxy.com
+host-suffix, 4shared.com
+host-suffix, 4sqi.net
+host-suffix, 8teenxxx.com
+host-suffix, 9cache.com
+host-suffix, 9gag.com
+host-suffix, 9to5mac.com
+host-suffix, abc.com
+host-suffix, abpchina.org
+host-suffix, accountkit.com
+host-suffix, adblockplus.org
+host-suffix, adguard.org
+host-suffix, adobe.com
+host-suffix, adobedtm.com
+host-suffix, adtidy.org
+host-suffix, aerisapi.com
+host-suffix, aex.com
+host-suffix, ahcdn.com
+host-suffix, aicoin.com
+host-suffix, aimoon.com
+host-suffix, airtable.com
+host-suffix, akamai.net
+host-suffix, akamaihd.net
+host-suffix, alfredapp.com
+host-suffix, allconnected.co
+host-suffix, amazon.co
+host-suffix, amazon.co.jp
+host-suffix, amazon.com
+host-suffix, amazonaws.com
+host-suffix, anaconda.com
+host-suffix, anchor.fm
+host-suffix, ancsconf.org
+host-suffix, android-x86.org
+host-suffix, angularjs.org
+host-suffix, anthonycalzadilla.com
+host-suffix, aol.com
+host-suffix, aolcdn.com
+host-suffix, apache.org
+host-suffix, api.amplitude.com
+host-suffix, api.mixpanel.com
+host-suffix, api.termius.com
+host-suffix, api.tiktokv.com
+host-suffix, apk-dl.com
+host-suffix, apkmirror.com
+host-suffix, apkpure.com
+host-suffix, appdownloader.net
+host-suffix, appshopper.com
+host-suffix, arcgis.com
+host-suffix, archive.fo
+host-suffix, archive.is
+host-suffix, archive.org
+host-suffix, archive.ph
+host-suffix, archiveofourown.org
+host-suffix, archives.gov
+host-suffix, armorgames.com
+host-suffix, artstation.com
+host-suffix, ask.com
+host-suffix, async.be
+host-suffix, att.com
+host-suffix, avg.com
+host-suffix, avgle.com
+host-suffix, awsstatic.com
+host-suffix, axios.com
+host-suffix, badoo.com
+host-suffix, bandcamp.com
+host-suffix, bandisoft.com
+host-suffix, bandwagonhost.com
+host-suffix, battle.net
+host-suffix, battlenet.com
+host-suffix, bbc.co
+host-suffix, bbc.com
+host-suffix, bbtoystore.com
+host-suffix, bcvcdn.com
+host-suffix, behance.net
+host-suffix, bet365.com
+host-suffix, betvictor.com
+host-suffix, bibox.com
+host-suffix, bidobido.xyz
+host-suffix, bigsound.org
+host-suffix, bikaios.xyz
+host-suffix, bikawebapp.com
+host-suffix, binance.cc
+host-suffix, binance.com
+host-suffix, binance.me
+host-suffix, binance.us
+host-suffix, bintray.com
+host-suffix, bit.com
+host-suffix, bit.do
+host-suffix, bit.ly
+host-suffix, bit.no.com
+host-suffix, bitbucket.org
+host-suffix, bitcointalk.org
+host-suffix, bitfinex.com
+host-suffix, bithumb.com
+host-suffix, bitmex.com
+host-suffix, bitshare.com
+host-suffix, bitstamp.net
+host-suffix, bittrex.com
+host-suffix, blizzard.com
+host-suffix, blog.com
+host-suffix, blogcdn.com
+host-suffix, bloglovin.com
+host-suffix, blogsmithmedia.com
+host-suffix, bloomberg.com
+host-suffix, bloomberg.de
+host-suffix, bloombergview.com
+host-suffix, blubrry.com
+host-suffix, books.com.tw
+host-suffix, botanwang.com
+host-suffix, box.com
+host-suffix, box.net
+host-suffix, boxun.com
+host-suffix, brave.com
+host-suffix, btlibrary.me
+host-suffix, bullguard.com
+host-suffix, buzzsprout.com
+host-suffix, bybit.com
+host-suffix, c-span.org
+host-suffix, cachefly.net
+host-suffix, castbox.fm
+host-suffix, cbc.ca
+host-suffix, cdn.angruo.com
+host-suffix, cdn.segment.com
+host-suffix, cdnst.net
+host-suffix, celestrak.com
+host-suffix, census.gov
+host-suffix, change.org
+host-suffix, chaturbate.com
+host-suffix, chinadigitaltimes.net
+host-suffix, chinatimes.com
+host-suffix, cl.ly
+host-suffix, clien.net
+host-suffix, cloud.cupronickel.goog
+host-suffix, cloudcone.com
+host-suffix, cloudflare.com
+host-suffix, cloudfront.net
+host-suffix, cloudgarage.jp
+host-suffix, cloudmagic.com
+host-suffix, clubhouseapi.com
+host-suffix, clyp.it
+host-suffix, cmail19.com
+host-suffix, cna.com.tw
+host-suffix, cnet.com
+host-suffix, cnn.com
+host-suffix, cocoapods.org
+host-suffix, coinbase.com
+host-suffix, coincheck.com
+host-suffix, coingecko.com
+host-suffix, coinmarketcap.com
+host-suffix, coinone.co.kr
+host-suffix, comodoca.com
+host-suffix, compose-spec.io
+host-suffix, conoha.jp
+host-suffix, content.office.net
+host-suffix, coursehero.com
+host-suffix, crisp.chat
+host-suffix, crittercism.com
+host-suffix, culturalspot.org
+host-suffix, culturedcode.com
+host-suffix, cygames.jp
+host-suffix, d.pr
+host-suffix, dailymotion.com
+host-suffix, danilo.to
+host-suffix, daolan.net
+host-suffix, daum.net
+host-suffix, dayone.me
+host-suffix, db.tt
+host-suffix, dcmilitary.com
+host-suffix, dditscdn.com
+host-suffix, deadline.com
+host-suffix, depositphotos.com
+host-suffix, deskconnect.com
+host-suffix, deviantart.com
+host-suffix, deviantart.net
+host-suffix, digitaltrends.com
+host-suffix, disconnect.me
+host-suffix, discord.co
+host-suffix, discord.com
+host-suffix, discord.gg
+host-suffix, discord.media
+host-suffix, discordapp.com
+host-suffix, discordapp.net
+host-suffix, discordstatus.com
+host-suffix, disq.us
+host-suffix, disqus.com
+host-suffix, disquscdn.com
+host-suffix, diwodiwo.xyz
+host-suffix, dler.io
+host-suffix, dlive.tv
+host-suffix, dmm.co.jp
+host-suffix, dnsimple.com
+host-suffix, docker.com
+host-suffix, docker.io
+host-suffix, dockerhub.com
+host-suffix, doub.io
+host-suffix, dowjones.com
+host-suffix, dribbble.com
+host-suffix, droplr.com
+host-suffix, dubox.com
+host-suffix, duckduckgo.com
+host-suffix, dueapp.com
+host-suffix, dw.com
+host-suffix, e-hentai.org
+host-suffix, earthcam.com
+host-suffix, easybib.com
+host-suffix, economist.com
+host-suffix, edgecastcdn.net
+host-suffix, edgekey.net
+host-suffix, edx-cdn.org
+host-suffix, elastic.co
+host-suffix, elastic.com
+host-suffix, encyclopedia.com
+host-suffix, engadget.com
+host-suffix, entrust.net
+host-suffix, etherscan.io
+host-suffix, eurekavpt.com
+host-suffix, evernote.com
+host-suffix, exhentai.org
+host-suffix, extmatrix.com
+host-suffix, eyny.com
+host-suffix, f8.com
+host-suffix, fanatical.com
+host-suffix, fanbox.cc
+host-suffix, fastly.net
+host-suffix, fastmail.com
+host-suffix, fb.com
+host-suffix, fb.me
+host-suffix, fb.watch
+host-suffix, fbaddins.com
+host-suffix, fbsbx.com
+host-suffix, fbworkmail.com
+host-suffix, fc2.com
+host-suffix, feeder.co
+host-suffix, feedly.com
+host-suffix, feedsportal.com
+host-suffix, fiftythree.com
+host-suffix, firefox.com
+host-suffix, flexibits.com
+host-suffix, flickr.com
+host-suffix, flipboard.com
+host-suffix, flipkart.com
+host-suffix, flitto.com
+host-suffix, flzbcdn.xyz
+host-suffix, foreignaffairs.com
+host-suffix, foreignpolicy.com
+host-suffix, freeopenproxy.com
+host-suffix, ft.com
+host-suffix, ftchinese.com
+host-suffix, ftimg.net
+host-suffix, ftx.com
+host-suffix, fubo.tv
+host-suffix, fzlm.net
+host-suffix, gabia.net
+host-suffix, gameloft.com
+host-suffix, garena.com
+host-suffix, gate.hockeyapp.net
+host-suffix, gate.io
+host-suffix, gemini.com
+host-suffix, geni.us
+host-suffix, genius.com
+host-suffix, getcloudapp.com
+host-suffix, getfoxyproxy.org
+host-suffix, getlantern.org
+host-suffix, getpricetag.com
+host-suffix, getsync.com
+host-suffix, gfw.press
+host-suffix, gfw.report
+host-suffix, ghostnoteapp.com
+host-suffix, gitbook.com
+host-suffix, githack.com
+host-suffix, github.ai
+host-suffix, github.career
+host-suffix, githubsupport.com
+host-suffix, gitlab.com
+host-suffix, gitlab.io
+host-suffix, globalsign.com
+host-suffix, gmocloud.com
+host-suffix, go.com
+host-suffix, go.jp
+host-suffix, godaddy.com
+host-suffix, gongm.in
+host-suffix, goodreaders.com
+host-suffix, goodreads.com
+host-suffix, google
+host-suffix, googlezip.net
+host-suffix, gosetsuden.jp
+host-suffix, graphql.org
+host-suffix, gravatar.com
+host-suffix, gunsamerica.com
+host-suffix, hackmd.io
+host-suffix, heroku.com
+host-suffix, hitun.io
+host-suffix, hket.com
+host-suffix, homedepot.com
+host-suffix, hootsuite.com
+host-suffix, hotbak.net
+host-suffix, howtoforge.com
+host-suffix, hoyolab.com
+host-suffix, hoyoverse.com
+host-suffix, huakacomic.com
+host-suffix, huffpost.com
+host-suffix, hulu.com
+host-suffix, humblebundle.com
+host-suffix, huobi.com
+host-suffix, i-cable.com
+host-suffix, icntv.xyz
+host-suffix, icoco.com
+host-suffix, icons8.com
+host-suffix, ifixit.com
+host-suffix, ift.tt
+host-suffix, ifttt.com
+host-suffix, imageshack.us
+host-suffix, img.ly
+host-suffix, imgur.com
+host-suffix, imore.com
+host-suffix, imtoken.fans
+host-suffix, independent.co.uk
+host-suffix, ingress.com
+host-suffix, inoreader.com
+host-suffix, insder.co
+host-suffix, instagr.am
+host-suffix, instapaper.com
+host-suffix, instructables.com
+host-suffix, investing.com
+host-suffix, io.io
+host-suffix, ip.sb
+host-suffix, ipaddress.com
+host-suffix, ipn.li
+host-suffix, is.gd
+host-suffix, ishowsapp.com
+host-suffix, issuu.com
+host-suffix, istockphoto.com
+host-suffix, itgonglun.com
+host-suffix, iwara.tv
+host-suffix, ixquick.com
+host-suffix, j.mp
+host-suffix, javbus.com
+host-suffix, jitpack.io
+host-suffix, joinclubhouse.com
+host-suffix, js.revsci.net
+host-suffix, jshint.com
+host-suffix, jtvnw.net
+host-suffix, justgetflux.com
+host-suffix, justpaste.it
+host-suffix, kakao.co.kr
+host-suffix, kakao.com
+host-suffix, kakaocdn.net
+host-suffix, kat.cr
+host-suffix, kenengba.com
+host-suffix, kik.com
+host-suffix, klip.me
+host-suffix, kobo.com
+host-suffix, kobobooks.com
+host-suffix, korbit.co.kr
+host-suffix, kraken.com
+host-suffix, kucoin.com
+host-suffix, leancloud.com
+host-suffix, leetcode.com
+host-suffix, legra.ph
+host-suffix, libsyn.com
+host-suffix, licdn.com
+host-suffix, lightboxcdn.com
+host-suffix, lin.ee
+host-suffix, line-apps.com
+host-suffix, line-cdn.net
+host-suffix, line-scdn.net
+host-suffix, line.me
+host-suffix, linkedin.com
+host-suffix, linode.com
+host-suffix, liquid.com
+host-suffix, listennotes.com
+host-suffix, lithium.com
+host-suffix, littlehj.com
+host-suffix, livestream.com
+host-suffix, liyuans.com
+host-suffix, llnwd.net
+host-suffix, logmein.com
+host-suffix, m.me
+host-suffix, macid.co
+host-suffix, macromedia.com
+host-suffix, macrumors.com
+host-suffix, mailchimp.com
+host-suffix, mangaup.jp
+host-suffix, manhuabika.com
+host-suffix, manhuaren.com
+host-suffix, marketwatch.com
+host-suffix, mashable.com
+host-suffix, mathjax.org
+host-suffix, matrix.org
+host-suffix, maven.org
+host-suffix, mediawiki.org
+host-suffix, medibang.com
+host-suffix, medium.com
+host-suffix, mega.co.nz
+host-suffix, mega.io
+host-suffix, mega.nz
+host-suffix, megaupload.com
+host-suffix, messenger.com
+host-suffix, mindnode.com
+host-suffix, mixin.one
+host-suffix, mixlr.com
+host-suffix, mlssoccer.com
+host-suffix, mobile01.com
+host-suffix, modmyi.com
+host-suffix, moon.fm
+host-suffix, moves-export.com
+host-suffix, mp3buscador.com
+host-suffix, mubi.com
+host-suffix, mvnrepository.com
+host-suffix, mycnnews.com
+host-suffix, myfontastic.com
+host-suffix, mypikpak.com
+host-suffix, myspace.com
+host-suffix, myspacecdn.com
+host-suffix, myteamspeak.com
+host-suffix, name.com
+host-suffix, nasa.gov
+host-suffix, naver.jp
+host-suffix, nbcnews.com
+host-suffix, ndr.de
+host-suffix, neowin.net
+host-suffix, netdna-cdn.com
+host-suffix, netmarble.com
+host-suffix, neulion.com
+host-suffix, newipnow.com
+host-suffix, newstatesman.com
+host-suffix, newsweek.com
+host-suffix, newyorker.com
+host-suffix, newyorktimes.com
+host-suffix, nextmedia.com
+host-suffix, nhncorp.jp
+host-suffix, nianticlabs.com
+host-suffix, nicovideo.jp
+host-suffix, nih.gov
+host-suffix, nikke-kr.com
+host-suffix, nimg.jp
+host-suffix, nintendo.com
+host-suffix, nintendo.net
+host-suffix, notion.so
+host-suffix, novafile.com
+host-suffix, now.com
+host-suffix, nrk.no
+host-suffix, nssurge.com
+host-suffix, nyt.com
+host-suffix, nytco.com
+host-suffix, nytimes.com
+host-suffix, nytimg.com
+host-suffix, nytstyle.com
+host-suffix, ocnttv.com
+host-suffix, oculus.com
+host-suffix, oculuscdn.com
+host-suffix, ok.ru
+host-suffix, okex.com
+host-suffix, okx.com
+host-suffix, omnigroup.com
+host-suffix, omny.fm
+host-suffix, ooyala.com
+host-suffix, openvpn.net
+host-suffix, openwrt.org
+host-suffix, orkut.com
+host-suffix, osha.gov
+host-suffix, osxdaily.com
+host-suffix, ouo.io
+host-suffix, overcast.fm
+host-suffix, ow.ly
+host-suffix, owltail.com
+host-suffix, oxfordscholarship.com
+host-suffix, paddle.com
+host-suffix, paddleapi.com
+host-suffix, paoluz.com
+host-suffix, paoluz.link
+host-suffix, parallels.com
+host-suffix, parse.com
+host-suffix, parsevideo.com
+host-suffix, paste.ee
+host-suffix, pastie.org
+host-suffix, pcloud.com
+host-suffix, pdfexpert.com
+host-suffix, peing.net
+host-suffix, periscope.tv
+host-suffix, phncdn.com
+host-suffix, phprcdn.com
+host-suffix, piaotian.net
+host-suffix, pica-id.com
+host-suffix, picacomic.com
+host-suffix, picjs.xyz
+host-suffix, pinboard.in
+host-suffix, ping.pe
+host-suffix, pinimg.com
+host-suffix, pinterest.com
+host-suffix, pixelmator.com
+host-suffix, pixiv.net
+host-suffix, pixnet.net
+host-suffix, playartifact.com
+host-suffix, player.fm
+host-suffix, playpcesor.com
+host-suffix, playstation.com
+host-suffix, playstation.net
+host-suffix, playstationnetwork.com
+host-suffix, podbean.com
+host-suffix, pokemon.com
+host-suffix, poloniex.com
+host-suffix, popo.tw
+host-suffix, potato.im
+host-suffix, prism-break.org
+host-suffix, privoxy.org
+host-suffix, proton.me
+host-suffix, proxfree.com
+host-suffix, proxifier.com
+host-suffix, pscp.tv
+host-suffix, psiphon3.com
+host-suffix, ptt.cc
+host-suffix, pubu.com.tw
+host-suffix, puffinbrowser.com
+host-suffix, pushbullet.com
+host-suffix, pximg.net
+host-suffix, quay.io
+host-suffix, quora.com
+host-suffix, quoracdn.net
+host-suffix, qz.com
+host-suffix, radioline.co
+host-suffix, rdtcdn.com
+host-suffix, reabble.com
+host-suffix, readdle.com
+host-suffix, readingtimes.com.tw
+host-suffix, readmoo.com
+host-suffix, readyatdawn.com
+host-suffix, redd.it
+host-suffix, reddit.com
+host-suffix, redditlist.com
+host-suffix, redditmedia.com
+host-suffix, redditstatic.com
+host-suffix, redhat.com
+host-suffix, redtube.com
+host-suffix, resilio.com
+host-suffix, reuters.com
+host-suffix, reutersmedia.net
+host-suffix, rfi.fr
+host-suffix, rileyguide.com
+host-suffix, rime.im
+host-suffix, riotcdn.net
+host-suffix, riotgames.com
+host-suffix, rocksdb.org
+host-suffix, rsf.org
+host-suffix, rsshub.app
+host-suffix, rthk.hk
+host-suffix, s.team
+host-suffix, sb-cd.com
+host-suffix, scdn.co
+host-suffix, sciencedaily.com
+host-suffix, sciencemag.org
+host-suffix, scmp.com
+host-suffix, scribd.com
+host-suffix, search.com
+host-suffix, sexinsex.net
+host-suffix, shadowsocks.org
+host-suffix, shadowverse.jp
+host-suffix, shutterstock.com
+host-suffix, sidelinesnews.com
+host-suffix, signal.org
+host-suffix, simp.ly
+host-suffix, simplenote.com
+host-suffix, sketchappsources.com
+host-suffix, slack-edge.com
+host-suffix, slack-msgs.com
+host-suffix, slack.com
+host-suffix, slideshare.net
+host-suffix, smartdnsproxy.com
+host-suffix, smartmailcloud.com
+host-suffix, smh.com.au
+host-suffix, smoot.apple.com
+host-suffix, snapchat.com
+host-suffix, sndcdn.com
+host-suffix, sockslist.net
+host-suffix, sonatype.org
+host-suffix, soundcloud.com
+host-suffix, sourceforge.net
+host-suffix, sourcegraph.com
+host-suffix, sowers.org.hk
+host-suffix, spankbang.com
+host-suffix, speakerdeck.com
+host-suffix, speedsmart.net
+host-suffix, spideroak.com
+host-suffix, spiegel.de
+host-suffix, spike.com
+host-suffix, spring.io
+host-suffix, spring.net
+host-suffix, squarespace.com
+host-suffix, ssa.gov
+host-suffix, sstatic.net
+host-suffix, st.luluku.pw
+host-suffix, stackoverflow.com
+host-suffix, starp2p.com
+host-suffix, startpage.com
+host-suffix, state.gov
+host-suffix, static-economist.com
+host-suffix, staticflickr.com
+host-suffix, steemit.com
+host-suffix, storify.com
+host-suffix, straitstimes.com
+host-suffix, streamable.com
+host-suffix, streaming.mediaservices.windows.net
+host-suffix, stumbleupon.com
+host-suffix, substack.com
+host-suffix, sugarsync.com
+host-suffix, supermariorun.com
+host-suffix, surfeasy.com.au
+host-suffix, surge.run
+host-suffix, surrenderat20.net
+host-suffix, sushi.com
+host-suffix, swissinfo.ch
+host-suffix, sydneytoday.com
+host-suffix, symauth.com
+host-suffix, symcb.com
+host-suffix, symcd.com
+host-suffix, t.co
+host-suffix, t.me
+host-suffix, t66y.com
+host-suffix, tablesgenerator.com
+host-suffix, tabtter.jp
+host-suffix, talk853.com
+host-suffix, talkboxapp.com
+host-suffix, talkonly.net
+host-suffix, tap.io
+host-suffix, tapatalk.com
+host-suffix, tapbots.com
+host-suffix, tapbots.net
+host-suffix, taptap.tw
+host-suffix, tdesktop.com
+host-suffix, teamviewer.com
+host-suffix, techcrunch.com
+host-suffix, technorati.com
+host-suffix, techsmith.com
+host-suffix, techspot.com
+host-suffix, teddysun.com
+host-suffix, telegra.ph
+host-suffix, telesco.pe
+host-suffix, terabox.com
+host-suffix, teraboxcdn.com
+host-suffix, textnow.com
+host-suffix, textnow.me
+host-suffix, theage.com.au
+host-suffix, theatlantic.com
+host-suffix, theaustralian.com.au
+host-suffix, thebobs.com
+host-suffix, theconversation.com
+host-suffix, thediplomat.com
+host-suffix, theguardian.com
+host-suffix, theinitium.com
+host-suffix, themoviedb.org
+host-suffix, thepiratebay.org
+host-suffix, thetvdb.com
+host-suffix, theverge.com
+host-suffix, thewgo.org
+host-suffix, time.com
+host-suffix, timeinc.net
+host-suffix, tinder.com
+host-suffix, tineye.com
+host-suffix, tiny.cc
+host-suffix, tinychat.com
+host-suffix, tinypic.com
+host-suffix, tipatipa.xyz
+host-suffix, tmagazine.com
+host-suffix, tmblr.co
+host-suffix, todoist.com
+host-suffix, togetter.com
+host-suffix, toggleable.com
+host-suffix, tokyocn.com
+host-suffix, tomshardware.com
+host-suffix, torcn.com
+host-suffix, torproject.org
+host-suffix, torrentmac.net
+host-suffix, torrentprivacy.com
+host-suffix, torrentproject.se
+host-suffix, torrentz.eu
+host-suffix, tradingview.com
+host-suffix, trakt.tv
+host-suffix, transparency.org
+host-suffix, trello.com
+host-suffix, trendsmap.com
+host-suffix, trulyergonomic.com
+host-suffix, trustasiassl.com
+host-suffix, tt-rss.org
+host-suffix, tumbex.com
+host-suffix, tumblr.co
+host-suffix, tumblr.com
+host-suffix, turbobit.net
+host-suffix, tutanota.com
+host-suffix, tv.com
+host-suffix, tvb.com
+host-suffix, twdvd.com
+host-suffix, tweetdeck.com
+host-suffix, tweetmarker.net
+host-suffix, twimg.co
+host-suffix, twimg.com
+host-suffix, twimg.org
+host-suffix, twitch.tv
+host-suffix, twitpic.com
+host-suffix, twitthat.com
+host-suffix, twtkr.com
+host-suffix, twttr.com
+host-suffix, tx.me
+host-suffix, txmblr.com
+host-suffix, typcn.com
+host-suffix, typekit.net
+host-suffix, typography.com
+host-suffix, ublock.org
+host-suffix, ubnt.com
+host-suffix, uchicago.edu
+host-suffix, udn.com
+host-suffix, ugo.com
+host-suffix, uhdwallpapers.org
+host-suffix, ulyssesapp.com
+host-suffix, unblockdmm.com
+host-suffix, unblocksites.co
+host-suffix, underlords.com
+host-suffix, uniswap.org
+host-suffix, unpo.org
+host-suffix, unsplash.com
+host-suffix, untraceable.us
+host-suffix, uploaded.net
+host-suffix, uproxy.org
+host-suffix, upwork.com
+host-suffix, urbandictionary.com
+host-suffix, urlparser.com
+host-suffix, us.to
+host-suffix, usertrust.com
+host-suffix, usgs.gov
+host-suffix, usma.edu
+host-suffix, uspto.gov
+host-suffix, ustream.tv
+host-suffix, v.gd
+host-suffix, v2ex.co
+host-suffix, v2ex.com
+host-suffix, v2ray.com
+host-suffix, valvesoftware.com
+host-suffix, van001.com
+host-suffix, vanpeople.com
+host-suffix, vansky.com
+host-suffix, vbstatic.co
+host-suffix, venchina.com
+host-suffix, venturebeat.com
+host-suffix, veoh.com
+host-suffix, verizonwireless.com
+host-suffix, viber.com
+host-suffix, videomega.tv
+host-suffix, videopress.com
+host-suffix, vidinfo.org
+host-suffix, vikacg.com
+host-suffix, vimeo.com
+host-suffix, vimeocdn.com
+host-suffix, vimperator.org
+host-suffix, vine.co
+host-suffix, visibletweets.com
+host-suffix, viu.com
+host-suffix, vivaldi.com
+host-suffix, voachinese.com
+host-suffix, vocativ.com
+host-suffix, vox-cdn.com
+host-suffix, voxer.com
+host-suffix, vpnaccount.org
+host-suffix, vpnbook.com
+host-suffix, vpngate.net
+host-suffix, vsco.co
+host-suffix, vultr.com
+host-suffix, vzw.com
+host-suffix, w.org
+host-suffix, w3schools.com
+host-suffix, washingtonpost.com
+host-suffix, wattpad.com
+host-suffix, web2project.net
+host-suffix, webfreer.com
+host-suffix, weblagu.com
+host-suffix, websnapr.com
+host-suffix, webtype.com
+host-suffix, webwarper.net
+host-suffix, welt.de
+host-suffix, wenxuecity.com
+host-suffix, westca.com
+host-suffix, westpoint.edu
+host-suffix, whoer.net
+host-suffix, wikawika.xyz
+host-suffix, wikibooks.org
+host-suffix, wikidata.org
+host-suffix, wikifunctions.org
+host-suffix, wikileaks-forum.com
+host-suffix, wikileaks.info
+host-suffix, wikileaks.org
+host-suffix, wikimapia.org
+host-suffix, wikimedia.org
+host-suffix, wikimediafoundation.org
+host-suffix, wikinews.org
+host-suffix, wikipedia.com
+host-suffix, wikipedia.org
+host-suffix, wikiquote.org
+host-suffix, wikisource.org
+host-suffix, wikispecies.org
+host-suffix, wikiversity.org
+host-suffix, wikivoyage.org
+host-suffix, wikiwand.com
+host-suffix, wiktionary.org
+host-suffix, wire.com
+host-suffix, wireguard.com
+host-suffix, wn.com
+host-suffix, wordpress.com
+host-suffix, workflow.is
+host-suffix, workflowy.com
+host-suffix, worldcat.org
+host-suffix, wow.com
+host-suffix, wp.com
+host-suffix, wr.pvp.net
+host-suffix, wsj.com
+host-suffix, wsj.net
+host-suffix, wwitv.com
+host-suffix, x.co
+host-suffix, x.com
+host-suffix, xanga.com
+host-suffix, xclient.info
+host-suffix, xda-developers.com
+host-suffix, xeeno.com
+host-suffix, xhamster.com
+host-suffix, xnxx-cdn.com
+host-suffix, xnxx.com
+host-suffix, xteko.com
+host-suffix, xuite.net
+host-suffix, xvideos-cdn.com
+host-suffix, xvideos.com
+host-suffix, yadi.sk
+host-suffix, yahoo.com
+host-suffix, yahooapis.com
+host-suffix, yandex.com
+host-suffix, yandex.ru
+host-suffix, yasni.co.uk
+host-suffix, yastatic.net
+host-suffix, ycombinator.com
+host-suffix, yeeyi.com
+host-suffix, yes-news.com
+host-suffix, yesasia.com
+host-suffix, yidio.com
+host-suffix, yimg.com
+host-suffix, ying.com
+host-suffix, yorkbbs.ca
+host-suffix, you-get.org
+host-suffix, youmaker.com
+host-suffix, yourlisten.com
+host-suffix, yoyo.org
+host-suffix, ypncdn.com
+host-suffix, z-lib.org
+host-suffix, zacebook.com
+host-suffix, zalmos.com
+host-suffix, zaobao.com
+host-suffix, zaobao.com.sg
+host-suffix, zb.com
+host-suffix, zello.com
+host-suffix, zeronet.io
+host-suffix, zeutch.com
+host-suffix, zoom.us
+host-suffix, zoomgov.com
+host-suffix, zophar.net
+host-suffix, zyxel.com
+host-keyword, .pinterest.
+host-keyword, 1e100
+host-keyword, abema
+host-keyword, appledaily
+host-keyword, avtb
+host-keyword, beetalk
+host-keyword, dlercloud
+host-keyword, dropbox
+host-keyword, facebook
+host-keyword, fbcdn
+host-keyword, instagram
+host-keyword, paypal
+host-keyword, porn
+host-keyword, sci-hub
+host-keyword, spotify
+host-keyword, telegram
+host-keyword, ttvnw
+host-keyword, twitter
+host-keyword, uk-live
+host-keyword, whatsapp
+user-agent, Duolingo*
+user-agent, OneDrive*
+user-agent, PayPal*
+user-agent, WhatsApp*
+user-agent, battleroyale*
+user-agent, hearthstone*
+ip-cidr, 1.201.0.0/24, no-resolve
+ip-cidr, 103.2.28.0/22, no-resolve
+ip-cidr, 103.246.56.0/22, no-resolve
+ip-cidr, 103.27.148.0/22, no-resolve
+ip-cidr, 103.4.96.0/22, no-resolve
+ip-cidr, 109.239.140.0/24, no-resolve
+ip-cidr, 110.76.140.0/22, no-resolve
+ip-cidr, 113.61.104.0/22, no-resolve
+ip-cidr, 119.235.224.0/21, no-resolve
+ip-cidr, 119.235.232.0/23, no-resolve
+ip-cidr, 119.235.235.0/24, no-resolve
+ip-cidr, 119.235.236.0/23, no-resolve
+ip-cidr, 120.232.181.162/32, no-resolve
+ip-cidr, 120.241.147.226/32, no-resolve
+ip-cidr, 120.253.253.226/32, no-resolve
+ip-cidr, 120.253.255.162/32, no-resolve
+ip-cidr, 120.253.255.34/32, no-resolve
+ip-cidr, 120.253.255.98/32, no-resolve
+ip-cidr, 125.209.208.0/20, no-resolve
+ip-cidr, 125.6.146.0/24, no-resolve
+ip-cidr, 125.6.149.0/24, no-resolve
+ip-cidr, 125.6.190.0/24, no-resolve
+ip-cidr, 129.134.0.0/17, no-resolve
+ip-cidr, 13.251.24.0/24, no-resolve
+ip-cidr, 13.251.41.0/24, no-resolve
+ip-cidr, 13.32.0.0/15, no-resolve
+ip-cidr, 13.35.0.0/17, no-resolve
+ip-cidr, 147.92.128.0/17, no-resolve
+ip-cidr, 149.154.160.0/20, no-resolve
+ip-cidr, 157.240.0.0/17, no-resolve
+ip-cidr, 158.85.224.160/27, no-resolve
+ip-cidr, 158.85.46.128/27, no-resolve
+ip-cidr, 158.85.5.192/27, no-resolve
+ip-cidr, 17.252.156.0/23, no-resolve
+ip-cidr, 173.192.222.160/27, no-resolve
+ip-cidr, 173.192.231.32/27, no-resolve
+ip-cidr, 173.194.0.0/16, no-resolve
+ip-cidr, 173.252.64.0/18, no-resolve
+ip-cidr, 174.37.0.0/16, no-resolve
+ip-cidr, 179.60.192.0/22, no-resolve
+ip-cidr, 18.184.0.0/15, no-resolve
+ip-cidr, 18.194.0.0/15, no-resolve
+ip-cidr, 18.208.0.0/13, no-resolve
+ip-cidr, 18.232.0.0/14, no-resolve
+ip-cidr, 180.163.150.162/32, no-resolve
+ip-cidr, 180.163.150.34/32, no-resolve
+ip-cidr, 180.163.151.162/32, no-resolve
+ip-cidr, 180.163.151.34/32, no-resolve
+ip-cidr, 184.173.128.0/17, no-resolve
+ip-cidr, 185.60.216.0/22, no-resolve
+ip-cidr, 185.76.151.0/24, no-resolve
+ip-cidr, 203.104.103.0/24, no-resolve
+ip-cidr, 203.104.128.0/19, no-resolve
+ip-cidr, 203.174.66.64/26, no-resolve
+ip-cidr, 203.174.77.0/24, no-resolve
+ip-cidr, 203.208.39.0/24, no-resolve
+ip-cidr, 203.208.40.0/23, no-resolve
+ip-cidr, 203.208.43.0/24, no-resolve
+ip-cidr, 203.208.50.0/24, no-resolve
+ip-cidr, 204.15.20.0/22, no-resolve
+ip-cidr, 208.43.0.0/16, no-resolve
+ip-cidr, 220.181.174.162/32, no-resolve
+ip-cidr, 220.181.174.226/32, no-resolve
+ip-cidr, 220.181.174.34/32, no-resolve
+ip-cidr, 27.0.236.0/22, no-resolve
+ip-cidr, 31.13.24.0/21, no-resolve
+ip-cidr, 31.13.64.0/18, no-resolve
+ip-cidr, 34.224.0.0/12, no-resolve
+ip-cidr, 45.64.40.0/22, no-resolve
+ip-cidr, 50.22.198.204/30, no-resolve
+ip-cidr, 52.200.0.0/13, no-resolve
+ip-cidr, 52.58.0.0/15, no-resolve
+ip-cidr, 52.74.0.0/16, no-resolve
+ip-cidr, 52.77.0.0/16, no-resolve
+ip-cidr, 52.84.0.0/15, no-resolve
+ip-cidr, 54.156.0.0/14, no-resolve
+ip-cidr, 54.226.0.0/15, no-resolve
+ip-cidr, 54.230.156.0/22, no-resolve
+ip-cidr, 54.242.0.0/15, no-resolve
+ip-cidr, 54.93.0.0/16, no-resolve
+ip-cidr, 66.220.144.0/20, no-resolve
+ip-cidr, 69.171.224.0/19, no-resolve
+ip-cidr, 69.63.176.0/20, no-resolve
+ip-cidr, 74.119.76.0/22, no-resolve
+ip-cidr, 74.125.0.0/16, no-resolve
+ip-cidr, 74.86.0.0/16, no-resolve
+ip-cidr, 75.126.0.0/16, no-resolve
+ip-cidr, 91.105.192.0/23, no-resolve
+ip-cidr, 91.108.0.0/16, no-resolve
+ip6-cidr, 2001:67c:4e8::/48, no-resolve
+ip6-cidr, 2001:b28:f23c::/47, no-resolve
+ip6-cidr, 2001:b28:f23f::/48, no-resolve
+ip6-cidr, 2a0a:f280::/32, no-resolve
+host-suffix, muse.ai
+host-suffix, meta.ai
+host-suffix, ecto1.ai
+host-suffix, hatch.club
+host-suffix, openai.com
+host-suffix, chatgpt.com
+host-suffix, anthropic.com
+host-suffix, claude.ai
