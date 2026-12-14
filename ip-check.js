@@ -118,6 +118,7 @@ async function checkExit() {
 }
 
 (async () => {
+  console.log("出口 IP 检测开始（按分流规则）...");
   try {
     const info = await checkExit();
     const countryName = COUNTRY_NAMES[info.country] || info.country || "未知";
@@ -138,12 +139,12 @@ async function checkExit() {
     }
 
     const title = warning ? `⚠️ 出口 IP 检测（分流）：${warning}` : "🌐 出口 IP 检测（分流）";
-    const message =
-      `${flagEmoji(info.country)} 分流出口 → ${place}${changeNote}\n` +
-      `IP: ${info.ip}\n运营商: ${info.org || "未知"}`;
-    $notify(title, "", message);
+    const subtitle = `${flagEmoji(info.country)} 分流出口 → ${place}${changeNote}`;
+    const message = `IP: ${info.ip}\n运营商: ${info.org || "未知"}\n数据源: ${info.source}`;
+    console.log(`${title}\n${subtitle}\n${message}`);
+    $notify(title, subtitle, message);
   } catch (e) {
-    $notify("🌐 出口 IP 检测（分流）", "", `❌ 检测失败\n${e.message || e}`);
+    $notify("🌐 出口 IP 检测（分流）", "❌ 检测失败", `${e.message || e}`);
     console.log(`检测失败: ${e.message || e}`);
   }
   $done();
