@@ -2,16 +2,20 @@
  * Quantumult X 出口 IP 检测脚本（分流版）
  *
  * 用途：不指定策略组/节点，请求完全按照 Quantumult X 当前分流规则执行，
- *      检测 ipinfo.io 这个域名实际命中的出口 IP、国家/地区、城市和运营商，
- *      并通过通知显示。出口国家与上次不同时会特别提醒。
+ *      检测出口 IP、国家/地区、城市和运营商，并通过通知显示。
+ *      出口国家与上次不同时会特别提醒。
  *
- * 注意：测到的是检测域名（ipinfo.io，失败时 ipapi.co）在你的分流规则里
- *      命中的那条出口。想让它代表某个策略组，就在 [filter_local] 里加：
+ * 注意：测到的是检测域名在你的分流规则里命中的那条出口。想让它代表
+ *      某个策略组，就在 [filter_local] 里把检测域名指过去：
  *        host-suffix, ipinfo.io, 策略组名
- *        host-suffix, ipapi.co, 策略组名
- *      不加则按它命中的 Proxy / final 等规则走。
+ *        host-suffix, ip.sb, 策略组名
+ *        host-suffix, ipwho.is, 策略组名
+ *      不加则按它们命中的 Proxy / final 等规则走。若某个检测域名被你的
+ *      广告/追踪规则 reject，脚本会自动换下一个数据源；全部失败时通知
+ *      会列出每个数据源的失败原因。
  *
- * 数据源：ipinfo.io（失败时自动切换 ipapi.co）
+ * 数据源（依次尝试）：ipinfo.io → api.ip.sb → ipwho.is
+ * （不用 ipapi.co：它常出现在广告/追踪 reject 名单里）
  *
  * 配置示例（放在配置文件的 [task_local] 段）：
  *
@@ -27,6 +31,47 @@ const COUNTRY_NAMES = {
   VN: "越南", MY: "马来西亚", PH: "菲律宾", ID: "印度尼西亚",
   RU: "俄罗斯", TR: "土耳其", BR: "巴西", MX: "墨西哥",
 };
+
+const SOURCES = [
+  {
+    name: "ipinfo.io",
+    url: "https://ipinfo.io/json",
+    normalize: (data) => ({
+      ip: data.ip,
+      city: data.city,
+      country: data.country,
+      org: data.org,
+    }),
+  },
+  {
+    name: "api.ip.sb",
+    url: "https://api.ip.sb/geoip",
+    normalize: (data) => ({
+      ip: data.ip,
+      city: data.city,
+      country: data.country_code,
+      org: data.asn
+        ? `AS${data.asn} ${data.asn_organization || data.organization || ""}`.trim()
+        : data.organization,
+    }),
+  },
+  {
+    name: "ipwho.is",
+    url: "https://ipwho.is/",
+    normalize: (data) => {
+      if (data.success === false) {
+        throw new Error(data.message || "查询失败");
+      }
+      const conn = data.connection || {};
+      return {
+        ip: data.ip,
+        city: data.city,
+        country: data.country_code,
+        org: conn.asn ? `AS${conn.asn} ${conn.org || conn.isp || ""}`.trim() : conn.org,
+      };
+    },
+  },
+];
 
 function flagEmoji(countryCode) {
   if (!countryCode || countryCode.length !== 2) return "🌐";
@@ -53,26 +98,23 @@ function fetchJSON(url) {
   );
 }
 
-function checkExit() {
-  return fetchJSON("https://ipinfo.io/json")
-    .then((data) => ({
-      ip: data.ip,
-      city: data.city,
-      region: data.region,
-      country: data.country,
-      org: data.org,
-      timezone: data.timezone,
-    }))
-    .catch(() =>
-      fetchJSON("https://ipapi.co/json/").then((data) => ({
-        ip: data.ip,
-        city: data.city,
-        region: data.region,
-        country: data.country_code,
-        org: data.org,
-        timezone: data.timezone,
-      }))
-    );
+async function checkExit() {
+  const errors = [];
+  for (const source of SOURCES) {
+    try {
+      const data = await fetchJSON(source.url);
+      const info = source.normalize(data);
+      if (!info.ip || !info.country) {
+        throw new Error("返回数据不完整");
+      }
+      info.source = source.name;
+      return info;
+    } catch (e) {
+      errors.push(`${source.name}: ${e.message || e}`);
+      console.log(`[${source.name}] 检测失败: ${e.message || e}`);
+    }
+  }
+  throw new Error(errors.join("\n"));
 }
 
 (async () => {
@@ -101,7 +143,7 @@ function checkExit() {
       `IP: ${info.ip}\n运营商: ${info.org || "未知"}`;
     $notify(title, "", message);
   } catch (e) {
-    $notify("🌐 出口 IP 检测（分流）", "", `❌ 检测失败（${e.message || e}）`);
+    $notify("🌐 出口 IP 检测（分流）", "", `❌ 检测失败\n${e.message || e}`);
     console.log(`检测失败: ${e.message || e}`);
   }
   $done();
