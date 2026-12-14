@@ -1,5 +1,6 @@
 /**
- * Quantumult X 出口 IP 检测脚本（分流版 v4，含纯净度/原生/机房判定）
+ * Quantumult X 出口 IP 检测脚本（分流版 v5，含纯净度/原生/机房判定
+ * + 热门平台场景结论，扣分原因为中文）
  *
  * 用途：不指定策略组/节点，请求完全按照 Quantumult X 当前分流规则执行，
  *      检测出口 IP、国家/地区、城市和运营商，并通过通知显示。
@@ -145,21 +146,53 @@ const TYPE_NAMES = {
   proxy: "代理 IP",
   business: "企业 IP",
   isp: "ISP IP",
+  tor: "Tor 出口 IP",
+  unknown: "未知类型",
 };
 
+const VERDICT_NAMES = {
+  ok: "✅ 没发现明显问题",
+  risky: "⚠️ 有风险信号",
+  blocked: "⛔ 不能用",
+};
+
+const REASON_NAMES = {
+  REGION_UNSUPPORTED: "出口地区不受支持",
+  TOR_EXIT: "Tor 出口",
+  DATACENTER_IP: "机房 IP",
+  BLACKLISTED: "命中黑名单",
+  PROXY_DETECTED: "确认是代理",
+  PROXY_SUSPECTED: "疑似代理",
+  VPN_DETECTED: "VPN 网段",
+  MARKET_MISMATCH: "出口与目标市场不一致",
+  TIMEZONE_MISMATCH: "时区与 IP 不一致",
+  LANGUAGE_MISMATCH: "语言与 IP 地区不一致",
+  CN_OWNED: "海外出口但中资背景",
+};
+
+// 分档与 ipnet.coffee 官方一致：90+ 极度纯净 / 75+ 纯净 / 60+ 一般 /
+// 40+ 较差 / 40 以下高危。长期挂登录账号建议 85 分以上。
 function purityGrade(score) {
-  if (score >= 85) return "高";
-  if (score >= 70) return "较好";
-  if (score >= 50) return "一般";
-  return "低";
+  if (score >= 90) return "极度纯净";
+  if (score >= 75) return "纯净";
+  if (score >= 60) return "一般";
+  if (score >= 40) return "较差";
+  return "高危";
 }
 
 // 查询 IP 类型（原生/机房/住宅）、纯净度评分；失败返回 null，不影响主检测
 async function checkQuality(ip, exitCountry) {
   let quality = null;
+  const qualityErrors = [];
 
   try {
-    const data = await fetchJSON(`https://ipnet.coffee/api/v1/ip/${encodeURIComponent(ip)}`);
+    // locale=zh 让扣分原因为中文；scenarios=all 附带 ipnet 支持的全部
+    // 热门平台场景结论：Meta（Facebook/Instagram/WhatsApp）、TikTok、
+    // Claude、ChatGPT、Grok/X、Antigravity(Google)。不带 market，
+    // 只判地区/机房/黑名单等，不判出口与目标市场是否一致。
+    const data = await fetchJSON(
+      `https://ipnet.coffee/api/v1/ip/${encodeURIComponent(ip)}?scenarios=all&locale=zh`
+    );
     const registry = data.registry || {};
     const deductions = (data.factors || [])
       .filter((f) => f.points < 0)
@@ -176,8 +209,10 @@ async function checkQuality(ip, exitCountry) {
         ? `${data.blacklist.listed}/${data.blacklist.checked}`
         : null,
       flags: data.flags || {},
+      scenarios: data.scenarios || null,
     };
   } catch (e) {
+    qualityErrors.push(`ipnet.coffee: ${e.message || e}`);
     console.log(`[ipnet.coffee] 纯净度查询失败: ${e.message || e}`);
   }
 
@@ -198,16 +233,21 @@ async function checkQuality(ip, exitCountry) {
           deductions: "",
           blacklist: null,
           flags: {},
+          scenarios: null,
         };
       }
       quality.crossCheck = `hosting=${data.hosting} proxy=${data.proxy} mobile=${data.mobile}`;
       quality.crossHosting = data.hosting;
     }
   } catch (e) {
+    qualityErrors.push(`ip-api.com: ${e.message || e}`);
     console.log(`[ip-api.com] 交叉验证失败: ${e.message || e}`);
   }
 
-  if (!quality) return null;
+  if (!quality) {
+    // 把失败原因直接写进结果，省得再去翻日志猜是不是被规则 reject
+    return `类型/纯净度: 查询失败（${qualityErrors.join("；") || "未知原因"}）`;
+  }
 
   const lines = [];
   lines.push(`类型: ${quality.type}`);
@@ -229,11 +269,34 @@ async function checkQuality(ip, exitCountry) {
   if (quality.blacklist) {
     lines.push(`黑名单: ${quality.blacklist} 命中`);
   }
+  if (quality.scenarios) {
+    const scenarioLabels = {
+      meta: "Meta(Facebook/Instagram/WhatsApp)",
+      tiktok: "TikTok",
+      claude: "Claude",
+      gpt: "ChatGPT",
+      grok: "Grok/X",
+      antigravity: "Antigravity(Google)",
+    };
+    for (const key of ["meta", "tiktok", "claude", "gpt", "grok", "antigravity"]) {
+      const s = quality.scenarios[key];
+      if (!s || !s.verdict) continue;
+      let line = `${scenarioLabels[key]}: ${VERDICT_NAMES[s.verdict] || s.verdict}`;
+      const reasons = (s.reasons || [])
+        .filter((r) => r !== "ACCOUNT_REGION_NOT_GIVEN")
+        .map((r) => REASON_NAMES[r] || r);
+      if (reasons.length) line += `（${reasons.join("、")}）`;
+      lines.push(line);
+    }
+  }
+  if (quality.score === null && qualityErrors.length) {
+    lines.push(`纯净度: 查询失败（${qualityErrors.join("；")}）`);
+  }
   return lines.join("\n");
 }
 
 (async () => {
-  console.log("出口 IP 检测开始（按分流规则，v4 纯净度版）...");
+  console.log("出口 IP 检测开始（按分流规则，v5 纯净度+场景版）...");
   try {
     const info = await checkExit();
     const countryName = COUNTRY_NAMES[info.country] || info.country || "未知";
