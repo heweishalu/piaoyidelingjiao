@@ -13,8 +13,8 @@
  *   0 9 * * * https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/ip-check.js#policy=muse, tag=出口IP检测, enabled=true
  *
  * 参数（写在脚本 URL 的 # 后面）：
- *   policy=策略组名或节点名   指定要检测的出口，可写多个用英文逗号分隔，
- *                             如 policy=muse,whatsapp,Available
+ *   policy=策略组名或节点名   指定要检测的出口，可写多个用 | 分隔（不能用逗号，
+ *                             会和配置参数分隔符冲突），如 policy=muse|whatsapp|Available
  *                             写 policy=direct 可测直连的真实 IP
  *                             不写 policy 则按当前分流规则检测
  *   策略组名含中文或空格时需 URL 编码，如 policy=%E6%97%A5%E6%9C%AC
@@ -102,7 +102,7 @@ function checkPolicy(policy) {
 (async () => {
   const params = parseParams();
   const policies = params.policy
-    ? params.policy.split(",").map((p) => p.trim()).filter(Boolean)
+    ? params.policy.split(/[|,]/).map((p) => p.trim()).filter(Boolean)
     : [null];
 
   const lines = [];
