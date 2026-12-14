@@ -1,5 +1,5 @@
 /**
- * Quantumult X 出口 IP 检测脚本（分流版）
+ * Quantumult X 出口 IP 检测脚本（分流版 v4，含纯净度/原生/机房判定）
  *
  * 用途：不指定策略组/节点，请求完全按照 Quantumult X 当前分流规则执行，
  *      检测出口 IP、国家/地区、城市和运营商，并通过通知显示。
@@ -233,7 +233,7 @@ async function checkQuality(ip, exitCountry) {
 }
 
 (async () => {
-  console.log("出口 IP 检测开始（按分流规则）...");
+  console.log("出口 IP 检测开始（按分流规则，v4 纯净度版）...");
   try {
     const info = await checkExit();
     const countryName = COUNTRY_NAMES[info.country] || info.country || "未知";
