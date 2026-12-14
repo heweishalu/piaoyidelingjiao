@@ -16,6 +16,9 @@
  *
  * 数据源（依次尝试）：ipinfo.io → api.ip.sb → ipwho.is
  * （不用 ipapi.co：它常出现在广告/追踪 reject 名单里）
+ * 纯净度/类型：拿到出口 IP 后再查 ipnet.coffee（类型、原生/广播、纯净度
+ * 评分、黑名单），并用 ip-api.com 的 hosting/proxy/mobile 标记交叉验证；
+ * 这一步失败不影响出口检测结果。注意这会把出口 IP 发给这两个查询服务。
  *
  * 配置示例（放在配置文件的 [task_local] 段）：
  *
@@ -117,6 +120,118 @@ async function checkExit() {
   throw new Error(errors.join("\n"));
 }
 
+const FACTOR_NAMES = {
+  proxy: "代理/VPN标记",
+  vpn: "VPN标记",
+  hosting: "机房IP",
+  datacenter: "机房IP",
+  dnsbl: "黑名单命中",
+  blacklist: "黑名单命中",
+  tor: "Tor节点",
+  abuser: "滥用记录",
+  leased: "租赁IP段",
+  broadcast: "广播IP",
+  ptr_other: "反向DNS无明确特征",
+  ptr_missing: "无反向DNS",
+  cn_owned: "中资背景",
+};
+
+const TYPE_NAMES = {
+  datacenter: "机房 IP",
+  hosting: "机房 IP",
+  residential: "住宅 IP",
+  mobile: "移动网络 IP",
+  vpn: "VPN IP",
+  proxy: "代理 IP",
+  business: "企业 IP",
+  isp: "ISP IP",
+};
+
+function purityGrade(score) {
+  if (score >= 85) return "高";
+  if (score >= 70) return "较好";
+  if (score >= 50) return "一般";
+  return "低";
+}
+
+// 查询 IP 类型（原生/机房/住宅）、纯净度评分；失败返回 null，不影响主检测
+async function checkQuality(ip, exitCountry) {
+  let quality = null;
+
+  try {
+    const data = await fetchJSON(`https://ipnet.coffee/api/v1/ip/${encodeURIComponent(ip)}`);
+    const registry = data.registry || {};
+    const deductions = (data.factors || [])
+      .filter((f) => f.points < 0)
+      .map((f) => `${FACTOR_NAMES[f.code] || f.label || f.code}${f.points}`)
+      .join("、");
+    quality = {
+      type: TYPE_NAMES[data.type] || data.type || "未知",
+      native: registry.native,
+      registryCountry: registry.country,
+      leased: registry.leased,
+      score: typeof data.score === "number" ? data.score : null,
+      deductions: deductions,
+      blacklist: data.blacklist
+        ? `${data.blacklist.listed}/${data.blacklist.checked}`
+        : null,
+      flags: data.flags || {},
+    };
+  } catch (e) {
+    console.log(`[ipnet.coffee] 纯净度查询失败: ${e.message || e}`);
+  }
+
+  // ip-api.com 交叉验证 hosting/proxy/mobile 标记
+  try {
+    const data = await fetchJSON(
+      `http://ip-api.com/json/${encodeURIComponent(ip)}?fields=status,proxy,hosting,mobile`
+    );
+    if (data.status === "success") {
+      if (!quality) {
+        // ipnet 失败时用 ip-api 标记估算类型
+        quality = {
+          type: data.hosting ? "机房 IP" : data.mobile ? "移动网络 IP" : "疑似住宅/ISP IP",
+          native: null,
+          registryCountry: null,
+          leased: null,
+          score: null,
+          deductions: "",
+          blacklist: null,
+          flags: {},
+        };
+      }
+      quality.crossCheck = `hosting=${data.hosting} proxy=${data.proxy} mobile=${data.mobile}`;
+      quality.crossHosting = data.hosting;
+    }
+  } catch (e) {
+    console.log(`[ip-api.com] 交叉验证失败: ${e.message || e}`);
+  }
+
+  if (!quality) return null;
+
+  const lines = [];
+  lines.push(`类型: ${quality.type}`);
+  if (quality.native === true) {
+    lines.push(`原生: 原生 IP（注册地 ${quality.registryCountry || exitCountry}，与出口一致）`);
+  } else if (quality.native === false) {
+    lines.push(
+      `原生: 广播 IP（注册地 ${quality.registryCountry || "未知"}，出口 ${exitCountry}）`
+    );
+  }
+  if (quality.leased) {
+    lines.push("IP段: 租赁 IP 段");
+  }
+  if (quality.score !== null) {
+    let line = `纯净度: ${quality.score}/100（${purityGrade(quality.score)}）`;
+    if (quality.deductions) line += ` 扣分: ${quality.deductions}`;
+    lines.push(line);
+  }
+  if (quality.blacklist) {
+    lines.push(`黑名单: ${quality.blacklist} 命中`);
+  }
+  return lines.join("\n");
+}
+
 (async () => {
   console.log("出口 IP 检测开始（按分流规则）...");
   try {
@@ -140,7 +255,14 @@ async function checkExit() {
 
     const title = warning ? `⚠️ 出口 IP 检测（分流）：${warning}` : "🌐 出口 IP 检测（分流）";
     const subtitle = `${flagEmoji(info.country)} 分流出口 → ${place}${changeNote}`;
-    const message = `IP: ${info.ip}\n运营商: ${info.org || "未知"}\n数据源: ${info.source}`;
+    let message = `IP: ${info.ip}\n运营商: ${info.org || "未知"}`;
+    const qualityText = await checkQuality(info.ip, info.country);
+    if (qualityText) {
+      message += `\n${qualityText}`;
+    } else {
+      message += "\n类型/纯净度: 查询失败";
+    }
+    message += `\n数据源: ${info.source}`;
     console.log(`${title}\n${subtitle}\n${message}`);
     $notify(title, subtitle, message);
   } catch (e) {
