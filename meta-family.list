@@ -23,9 +23,13 @@ host-suffix, messenger.com
 host-suffix, fbcdn.net
 host-suffix, fbsbx.com
 host-suffix, cdninstagram.com
-# WhatsApp 里的 Muse
+# WhatsApp（聊天 / 通话 / 频道 / 媒体 / 网页版）
 host-suffix, whatsapp.com
 host-suffix, whatsapp.net
+host-suffix, wa.me
+host-suffix, whatsapp.biz
+host-suffix, whatsapp.org
+host-keyword, whatsapp
 # 第三方登录验证
 host, appleid.apple.com
 host, accounts.google.com
