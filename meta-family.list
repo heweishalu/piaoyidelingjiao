@@ -41,9 +41,7 @@ host-suffix, fb.me
 host-suffix, instagram.net
 host-suffix, metaforbusiness.com
 host-suffix, horizon.meta.com
-# 第三方登录验证
-host, appleid.apple.com
-host, accounts.google.com
+# 第三方登录验证已移除: accounts.google.com 归 Google全家桶, appleid 归苹果服务
 # Meta IP 段兜底
 ip-cidr, 31.13.64.0/18, no-resolve
 ip-cidr, 66.220.144.0/20, no-resolve
