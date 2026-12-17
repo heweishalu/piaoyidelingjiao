@@ -21,15 +21,10 @@ host-suffix, goo.gl
 host-suffix, g.co
 host, accounts.google.com
 host-suffix, accounts.youtube.com
-# Google API 与静态资源
+# Google API 与静态资源（广告/追踪域名已移除，归 Ad/隐私保护 REJECT）
 host-suffix, googleapis.com
 host-suffix, gstatic.com
 host-suffix, googleusercontent.com
-host-suffix, google-analytics.com
-host-suffix, googletagmanager.com
-host-suffix, googlesyndication.com
-host-suffix, googleadservices.com
-host-suffix, doubleclick.net
 # Gmail / Drive / Docs / 日历
 host-suffix, gmail.com
 host-suffix, googlemail.com
