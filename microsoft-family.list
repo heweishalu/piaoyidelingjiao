@@ -18,7 +18,6 @@ host-suffix, msn.com
 host-suffix, bing.com
 host-suffix, windows.net
 host-suffix, windows.com
-host-suffix, windowsupdate.com
 # Office / OneDrive / Teams
 host-suffix, office.com
 host-suffix, office365.com
