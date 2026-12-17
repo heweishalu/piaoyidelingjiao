@@ -31,8 +31,10 @@ host-keyword, -ad.qznovelvod.com
 # 广告跳转落地页
 host, zlink.ugsdk.cn
 
-# 字节广告 API 子域 (ads3/ads5-normal 与 -lf 变体, 只拦 ads 前缀, 不碰主域)
-host-regex, ^ads[0-9]+-normal(-lf)?\.zijieapi\.com$
+# 字节广告 API 子域 (ads3/ads5-normal 与 -lf 变体, 只拦 ads 前缀, 不碰 api5-normal 主 API)
+# v3 2026-12-17: QX 分流不支持 host-regex (会被直接丢弃, 界面少一条), 改 host-wildcard
+host-wildcard, ads*-normal.zijieapi.com
+host-wildcard, ads*-normal-lf.zijieapi.com
 
 # 埋点 / 上报 (介意可注释掉)
 host, mon.toutiaocloud.net
