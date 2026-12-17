@@ -1,0 +1,3 @@
+# YouTube去广告配套: 禁 QUIC, 迫使播放数据走 TCP 被重写脚本处理
+# 在 [filter_remote] 引用本文件, 与 youtube-adblock.conf 的 [rewrite_remote] 配套使用
+udp, 443, reject
