@@ -1,0 +1,77 @@
+# Google 全家桶 - Quantumult X
+# YouTube / Gmail / Drive / Maps / Play / Gemini 全部走同一策略组
+# YouTube 本体（视频 / 直播 / 音乐 / Kids / TV）
+host-suffix, youtube.com
+host-suffix, youtu.be
+host-suffix, youtube-nocookie.com
+host-suffix, youtubekids.com
+host-suffix, youtubegaming.com
+host-suffix, yt.be
+host-keyword, youtube
+# YouTube 视频流与图片 CDN
+host-suffix, googlevideo.com
+host-suffix, ytimg.com
+host-suffix, ggpht.com
+host-suffix, yt3.ggpht.com
+# Google 本体与账号登录
+host-suffix, google.com
+host-suffix, google.net
+host-suffix, google.org
+host-suffix, goo.gl
+host-suffix, g.co
+host, accounts.google.com
+host-suffix, accounts.youtube.com
+# Google API 与静态资源
+host-suffix, googleapis.com
+host-suffix, gstatic.com
+host-suffix, googleusercontent.com
+host-suffix, google-analytics.com
+host-suffix, googletagmanager.com
+host-suffix, googlesyndication.com
+host-suffix, googleadservices.com
+host-suffix, doubleclick.net
+# Gmail / Drive / Docs / 日历
+host-suffix, gmail.com
+host-suffix, googlemail.com
+host-suffix, drive.google.com
+host-suffix, docs.google.com
+host-suffix, calendar.google.com
+# Maps / Play / 商店
+host-suffix, maps.google.com
+host-suffix, maps.gstatic.com
+host-suffix, play.google.com
+host-suffix, android.clients.google.com
+# Gemini / AI
+host-suffix, gemini.google.com
+host-suffix, ai.google.dev
+host-suffix, generativelanguage.googleapis.com
+# 其他产品
+host-suffix, blogger.com
+host-suffix, blogspot.com
+host-suffix, feedburner.com
+host-suffix, googlecode.com
+host-suffix, gvt1.com
+host-suffix, gvt2.com
+host-suffix, gvt3.com
+host-suffix, 1e100.net
+host-suffix, googleplex.com
+# Google IP 段兜底
+ip-cidr, 8.8.4.0/24, no-resolve
+ip-cidr, 8.8.8.0/24, no-resolve
+ip-cidr, 64.233.160.0/19, no-resolve
+ip-cidr, 66.102.0.0/20, no-resolve
+ip-cidr, 66.249.64.0/19, no-resolve
+ip-cidr, 72.14.192.0/18, no-resolve
+ip-cidr, 74.125.0.0/16, no-resolve
+ip-cidr, 108.177.0.0/17, no-resolve
+ip-cidr, 142.250.0.0/15, no-resolve
+ip-cidr, 172.217.0.0/16, no-resolve
+ip-cidr, 172.253.0.0/16, no-resolve
+ip-cidr, 173.194.0.0/16, no-resolve
+ip-cidr, 209.85.128.0/17, no-resolve
+ip-cidr, 216.58.192.0/19, no-resolve
+ip-cidr, 216.239.32.0/19, no-resolve
+ip6-cidr, 2607:f8b0::/32, no-resolve
+ip6-cidr, 2800:3f0::/32, no-resolve
+ip6-cidr, 2a00:1450::/32, no-resolve
+ip6-cidr, 2404:6800::/32, no-resolve
