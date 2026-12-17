@@ -7,7 +7,7 @@
 # DOMAIN-SUFFIX: 20
 # IP-CIDR: 2
 # USER-AGENT: 1
-# TOTAL: 30
+# TOTAL: 38 (2026-12-17 补充 spotify.link/artists/podcasters/anchor/api/open/accounts)
 DOMAIN,audio4-ak-spotify-com.akamaized.net
 DOMAIN,cdn-spotify-experiments.conductrics.com
 DOMAIN,heads-ak-spotify-com.akamaized.net
@@ -34,6 +34,14 @@ DOMAIN-SUFFIX,spotifyjobs.com
 DOMAIN-SUFFIX,spotifynewsroom.jp
 DOMAIN-SUFFIX,spotilocal.com
 DOMAIN-SUFFIX,tospotify.com
+DOMAIN-SUFFIX,spotify.link
+DOMAIN-SUFFIX,spotifyforartists.com
+DOMAIN-SUFFIX,spotifyforpodcasters.com
+DOMAIN-SUFFIX,anchor.fm
+DOMAIN-SUFFIX,spclient.spotify.com
+DOMAIN-SUFFIX,api.spotify.com
+DOMAIN-SUFFIX,open.spotify.com
+DOMAIN-SUFFIX,accounts.spotify.com
 DOMAIN-KEYWORD,spotify
 USER-AGENT,Spotify*
 IP-CIDR,104.154.127.126/32,no-resolve
