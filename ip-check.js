@@ -86,9 +86,12 @@ function flagEmoji(countryCode) {
     .join("");
 }
 
+// $argument 传节点名或策略组名时，强制走该节点/组检测（测未启用节点用）；
+// 不传则按当前分流规则执行。用法: ip-check.js#日本-流媒体06
+const POLICY = (typeof $argument === "string" && $argument.trim()) ? $argument.trim() : null;
 function fetchJSON(url) {
-  // 不带 opts.policy：请求按 Quantumult X 当前分流规则执行
   const request = { url: url, headers: { "User-Agent": "QuantumultX-IP-Check" } };
+  if (POLICY) request.opts = { policy: POLICY };
   return $task.fetch(request).then(
     (response) => {
       if (response.statusCode !== 200) {
@@ -316,7 +319,7 @@ async function checkQuality(ip, exitCountry) {
       $prefs.setValueForKey(info.country, prefKey);
     }
 
-    const title = warning ? `⚠️ 出口 IP 检测（分流）：${warning}` : "🌐 出口 IP 检测（分流）";
+    const title = warning ? `⚠️ 出口 IP 检测：${warning}` : "🌐 出口 IP 检测" + (POLICY ? `（${POLICY}）` : "（分流）");
     const subtitle = `${flagEmoji(info.country)} 分流出口 → ${place}${changeNote}`;
     let message = `IP: ${info.ip}\n运营商: ${info.org || "未知"}`;
     const qualityText = await checkQuality(info.ip, info.country);
