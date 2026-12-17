@@ -3,6 +3,8 @@
 # 红果是字节跳动产品, 广告走自家穿山甲 (Pangle) SDK, 与抖音同源
 # 域名清单交叉验证自社区规则: k6nfmm7dbr-commits/hongguo-lite 及番茄小说系去广告规则
 # 编写日期: 2026-12-14
+# v2 2026-12-17: 补广告视频本体域 -ad.qznovelvod.com (播放中 8s 插播广告漏点, 来源 alanbulan/hongguo-shadowrocket 日志实证)
+#               广告 API 正则补 -lf 变体 (ads3/ads5-normal-lf.zijieapi.com)
 # 引用方式 ([filter_remote], 必须排在 ChinaMax/国内直连规则之前, 否则 snssdk/zijieapi 会先被直连放行):
 # https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/hongguo.list, tag=红果短剧去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
 # 注意: 红果是「免费看剧 + 广告」模式, 拦广告后「看广告得金币/解锁」类入口可能异常, 介意的话注释掉穿山甲那几行
@@ -23,11 +25,14 @@ host-suffix, pangle.io
 # 广告素材签名域 (p3/p6/p9-ad-sign.byteimg.com)
 host-keyword, -ad-sign.byteimg.com
 
+# 广告视频本体 (v26-reading-ad.qznovelvod.com 等带 -ad 的子域; 正片 reading-video.qznovelvod.com 不受影响)
+host-keyword, -ad.qznovelvod.com
+
 # 广告跳转落地页
 host, zlink.ugsdk.cn
 
-# 字节广告 API 子域 (ads3-normal / ads5-normal.zijieapi.com 等, 只拦 ads 前缀, 不碰主域)
-host-regex, ^ads[0-9]+-normal\.zijieapi\.com$
+# 字节广告 API 子域 (ads3/ads5-normal 与 -lf 变体, 只拦 ads 前缀, 不碰主域)
+host-regex, ^ads[0-9]+-normal(-lf)?\.zijieapi\.com$
 
 # 埋点 / 上报 (介意可注释掉)
 host, mon.toutiaocloud.net
