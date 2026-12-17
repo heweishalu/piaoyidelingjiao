@@ -5,6 +5,8 @@ host-suffix, meta.ai
 host-suffix, museai.com
 host-suffix, ecto1.ai
 host-suffix, hatch.club
+# Muse 云电脑连接
+host-suffix, metaaivm.com
 # Meta 账号登录 / Accounts Center / 帮助与订阅
 host-suffix, meta.com
 host-suffix, facebook.com
