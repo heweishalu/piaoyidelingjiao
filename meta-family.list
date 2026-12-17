@@ -30,6 +30,17 @@ host-suffix, wa.me
 host-suffix, whatsapp.biz
 host-suffix, whatsapp.org
 host-keyword, whatsapp
+# Meta 其他产品（Quest / Oculus / Workplace / 短链）
+host-suffix, metaquest.com
+host-suffix, oculus.com
+host-suffix, oculuscdn.com
+host-suffix, workplace.com
+host-suffix, fb.watch
+host-suffix, fb.gg
+host-suffix, fb.me
+host-suffix, instagram.net
+host-suffix, metaforbusiness.com
+host-suffix, horizon.meta.com
 # 第三方登录验证
 host, appleid.apple.com
 host, accounts.google.com
