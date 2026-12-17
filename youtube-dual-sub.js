@@ -1,64 +1,98 @@
 // YouTube 双语字幕: 上行简体中文翻译, 下行原字幕 (Quantumult X script-response-body)
-// 拦截 timedtext 字幕响应, 拉取另一语言版本逐条合并为双行。
-// 原字幕已是中文时不处理。合并失败时原样返回, 不影响播放。
+// 拦截 timedtext (srv3/json3), 拉取另一语言版本逐条合并为双行。失败时原样返回。
 (async () => {
   const url = $request.url;
   const body = $response.body;
   const done = (b) => $done(b === undefined ? {} : { body: b });
+  const fetchBody = async (u) => {
+    const r = await $task.fetch({ url: u, headers: $request.headers });
+    return r && r.statusCode === 200 ? r.body : null;
+  };
+  const decode = (s) => s.replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const encode = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // srv3: <p t="ms" d="ms"><s>text</s></p>
+  const parseSrv3 = (xml) => {
+    const cues = [];
+    const re = /<p\s+t="(\d+)"[^>]*>([\s\S]*?)<\/p>/g;
+    let m;
+    while ((m = re.exec(xml))) cues.push({ t: +m[1], text: decode(m[2]) });
+    return cues;
+  };
+  const parseJson3 = (json) => (JSON.parse(json).events || [])
+    .map((ev) => ({ t: ev.tStartMs, text: (ev.segs || []).map((s) => s.utf8 || "").join("").replace(/\s+/g, " ").trim() }))
+    .filter((c) => c.text);
+  const parseAny = (b) => (b.trim().startsWith("{") ? parseJson3(b) : parseSrv3(b));
+
   try {
     const u = new URL(url);
     const lang = (u.searchParams.get("lang") || "").toLowerCase();
     const tlang = (u.searchParams.get("tlang") || "").toLowerCase();
-    // 原轨是中文且没要求翻译: 不动
-    if (!tlang && (lang.startsWith("zh") || lang === "cmn")) return done();
-    // 只处理 json3 格式
-    if ((u.searchParams.get("fmt") || "") !== "json3") return done();
+    const isZh = (l) => l.startsWith("zh") || l === "cmn";
+    const curIsZh = isZh(tlang || lang);
+    const curCues = parseAny(body);
+    if (!curCues.length) return done();
 
-    const origUrl = new URL(url);
-    origUrl.searchParams.delete("tlang");
-    const transUrl = new URL(url);
-    transUrl.searchParams.set("tlang", "zh-Hans");
-
-    const isTrans = !!tlang;
-    const otherUrl = isTrans ? origUrl.toString() : transUrl.toString();
-    const resp = await $task.fetch({ url: otherUrl, headers: $request.headers });
-    if (!resp || resp.statusCode !== 200 || !resp.body) return done();
-
-    const cur = JSON.parse(body);
-    const other = JSON.parse(resp.body);
-    const orig = isTrans ? other : cur;
-    const trans = isTrans ? cur : other;
-    if (!orig.events || !trans.events) return done();
-
-    const textOf = (ev) =>
-      (ev.segs || []).map((s) => s.utf8 || "").join("").replace(/\n+/g, " ").trim();
-    const transByStart = new Map();
-    for (const ev of trans.events) {
-      const t = textOf(ev);
-      if (t) transByStart.set(ev.tStartMs, t);
+    let otherBody = null;
+    if (!curIsZh) {
+      const tu = new URL(url);
+      tu.searchParams.set("tlang", "zh-Hans");
+      otherBody = await fetchBody(tu.toString());
+    } else {
+      // 当前是中文轨: 查字幕列表找原语言轨再拉取
+      const v = u.searchParams.get("v");
+      if (!v) return done();
+      const list = await fetchBody(`https://www.youtube.com/api/timedtext?v=${v}&type=list`);
+      if (!list) return done();
+      const codes = [...list.matchAll(/lang_code="([^"]+)"/g)].map((m) => m[1]);
+      const origCode = codes.find((c) => !isZh(c.toLowerCase()));
+      if (!origCode) return done();
+      const ou = new URL(url);
+      ou.searchParams.set("lang", origCode);
+      ou.searchParams.delete("tlang");
+      otherBody = await fetchBody(ou.toString());
     }
-    const findTrans = (start) => {
-      if (transByStart.has(start)) return transByStart.get(start);
-      let best = null, bestDiff = 600;
-      for (const [s, t] of transByStart) {
-        const d = Math.abs(s - start);
-        if (d < bestDiff) { bestDiff = d; best = t; }
+    if (!otherBody) return done();
+    const otherCues = parseAny(otherBody);
+    if (!otherCues.length) return done();
+
+    const zhCues = curIsZh ? curCues : otherCues;
+    const origCues = curIsZh ? otherCues : curCues;
+    const zhByT = new Map(zhCues.map((c) => [c.t, c.text]));
+    const findZh = (t) => {
+      if (zhByT.has(t)) return zhByT.get(t);
+      let best = null, diff = 600;
+      for (const [s, txt] of zhByT) {
+        const d = Math.abs(s - t);
+        if (d < diff) { diff = d; best = txt; }
       }
       return best;
     };
-
-    let merged = 0;
-    for (const ev of orig.events) {
-      const origText = textOf(ev);
-      if (!origText) continue;
-      const tr = findTrans(ev.tStartMs);
-      if (tr && tr !== origText) {
-        ev.segs = [{ utf8: tr + "\n" + origText }];
-        merged++;
-      }
+    const mergedText = new Map();
+    for (const c of origCues) {
+      const zh = findZh(c.t);
+      if (zh && zh !== c.text) mergedText.set(c.t, zh + "\n" + c.text);
     }
-    if (!merged) return done();
-    done(JSON.stringify(orig));
+    if (!mergedText.size) return done();
+
+    if (body.trim().startsWith("{")) {
+      const data = JSON.parse(body);
+      const base = curIsZh ? null : data;
+      if (!base) return done(); // json3 中文轨场景不重构, 避免格式错乱
+      for (const ev of base.events || []) {
+        if (mergedText.has(ev.tStartMs)) ev.segs = [{ utf8: mergedText.get(ev.tStartMs) }];
+      }
+      return done(JSON.stringify(base));
+    }
+    // srv3: 以原轨时间轴重构, 沿用当前响应的头部
+    const head = body.slice(0, body.indexOf("<body>") + 6);
+    const origXml = curIsZh ? otherBody : body;
+    const durByT = new Map();
+    for (const m of origXml.matchAll(/<p\s+t="(\d+)"\s+d="(\d+)"/g)) durByT.set(+m[1], +m[2]);
+    const ps = origCues.filter((c) => c.text).map((c) =>
+      `<p t="${c.t}" d="${durByT.get(c.t) || 2000}">${encode(mergedText.get(c.t) || c.text)}</p>`).join("");
+    done(head + ps + "</body></timedtext>");
   } catch (e) {
     done();
   }
