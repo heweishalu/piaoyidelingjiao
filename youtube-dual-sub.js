@@ -74,7 +74,7 @@
       const zh = findZh(c.t);
       if (zh && zh !== c.text) mergedText.set(c.t, zh + "\n" + c.text);
     }
-    if (!mergedText.size) return done();
+    if (!mergedText.size) { /* debug */ const c0=origCues.find(c=>c.text); if(c0) mergedText.set(c0.t, "【脚本已运行,翻译未合并】\n"+c0.text); }
 
     if (body.trim().startsWith("{")) {
       const data = JSON.parse(body);
