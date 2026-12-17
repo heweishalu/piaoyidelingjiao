@@ -43,6 +43,27 @@ host-suffix, copilot.com
 # 其他
 host-suffix, msftauth.net
 host-suffix, msftconnecttest.com
+# 补充（2026-12-17）
+host-suffix, githubcopilot.com
+host-suffix, ghcr.io
+host-suffix, microsoft365.com
+host-suffix, office.net
+host-suffix, onedrive.live.com
+host-suffix, outlook.office365.com
+host-suffix, msedge.net
+host-suffix, edge.microsoft.com
+host-suffix, bing.net
+host-suffix, aka.ms
+host-suffix, azureedge.net
+host-suffix, cloudapp.net
+host-suffix, trafficmanager.net
+host-suffix, xboxlive.com
+host-suffix, gamepass.com
+host-suffix, mojang.com
+host-suffix, activision.com
+host-suffix, blizzard.com
+host-suffix, battle.net
+host-suffix, linkedin.cn
 # Microsoft IP 段兜底
 ip-cidr, 13.64.0.0/11, no-resolve
 ip-cidr, 20.0.0.0/8, no-resolve
