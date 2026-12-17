@@ -1,0 +1,57 @@
+# Microsoft 全家桶 - Quantumult X
+# GitHub / Office / Windows / LinkedIn / Xbox / Copilot 全部走同一策略组
+# GitHub 本体
+host-suffix, github.com
+host-suffix, github.io
+host-suffix, githubusercontent.com
+host-suffix, githubassets.com
+host-suffix, github.dev
+host-suffix, githubstatus.com
+host-keyword, github
+# Microsoft 本体与账号
+host-suffix, microsoft.com
+host-suffix, microsoftonline.com
+host-suffix, live.com
+host-suffix, outlook.com
+host-suffix, hotmail.com
+host-suffix, msn.com
+host-suffix, bing.com
+host-suffix, windows.net
+host-suffix, windows.com
+host-suffix, windowsupdate.com
+# Office / OneDrive / Teams
+host-suffix, office.com
+host-suffix, office365.com
+host-suffix, onedrive.com
+host-suffix, sharepoint.com
+host-suffix, teams.microsoft.com
+host-suffix, skype.com
+# Azure / 开发
+host-suffix, azure.com
+host-suffix, azurewebsites.net
+host-suffix, visualstudio.com
+host-suffix, vscode.dev
+host-suffix, nuget.org
+# LinkedIn / Xbox / 游戏
+host-suffix, linkedin.com
+host-suffix, licdn.com
+host-suffix, xbox.com
+host-suffix, xboxlive.com
+host-suffix, minecraft.net
+# AI / Copilot
+host-suffix, copilot.microsoft.com
+host-suffix, copilot.com
+# 其他
+host-suffix, msftauth.net
+host-suffix, msftconnecttest.com
+# Microsoft IP 段兜底
+ip-cidr, 13.64.0.0/11, no-resolve
+ip-cidr, 20.0.0.0/8, no-resolve
+ip-cidr, 40.64.0.0/10, no-resolve
+ip-cidr, 52.96.0.0/12, no-resolve
+ip-cidr, 104.40.0.0/13, no-resolve
+ip-cidr, 137.116.0.0/15, no-resolve
+ip-cidr, 157.55.0.0/16, no-resolve
+ip-cidr, 168.61.0.0/16, no-resolve
+ip-cidr, 191.232.0.0/13, no-resolve
+ip-cidr, 204.79.197.0/24, no-resolve
