@@ -1,0 +1,16 @@
+# 交易分流 - Quantumult X（TradingView + OKX）
+# 用法：[filter_remote] 引用，force-policy=你的策略组
+# 顺序：放在去广告规则之后、geoip,cn 直连之前
+# 注意：OKX 避开美国/香港出口，日本/新加坡低延迟节点均可
+
+# TradingView
+host-suffix, tradingview.com
+host-suffix, tradingview-widget.com
+host-keyword, tradingview
+
+# OKX
+host-suffix, okx.com
+host-suffix, okex.com
+host-suffix, oklink.com
+host-suffix, okcoin.com
+host-keyword, okx
