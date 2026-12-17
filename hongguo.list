@@ -32,9 +32,27 @@ host-keyword, -ad.qznovelvod.com
 host, zlink.ugsdk.cn
 
 # 字节广告 API 子域 (ads3/ads5-normal 与 -lf 变体, 只拦 ads 前缀, 不碰 api5-normal 主 API)
-# v3 2026-12-17: QX 分流不支持 host-regex (会被直接丢弃, 界面少一条), 改 host-wildcard
-host-wildcard, ads*-normal.zijieapi.com
-host-wildcard, ads*-normal-lf.zijieapi.com
+# v4 2026-12-17: host-regex/host-wildcard 在远程分流里均未被 QX 计数, 改逐条写死 ads1-10
+host, ads1-normal.zijieapi.com
+host, ads1-normal-lf.zijieapi.com
+host, ads2-normal.zijieapi.com
+host, ads2-normal-lf.zijieapi.com
+host, ads3-normal.zijieapi.com
+host, ads3-normal-lf.zijieapi.com
+host, ads4-normal.zijieapi.com
+host, ads4-normal-lf.zijieapi.com
+host, ads5-normal.zijieapi.com
+host, ads5-normal-lf.zijieapi.com
+host, ads6-normal.zijieapi.com
+host, ads6-normal-lf.zijieapi.com
+host, ads7-normal.zijieapi.com
+host, ads7-normal-lf.zijieapi.com
+host, ads8-normal.zijieapi.com
+host, ads8-normal-lf.zijieapi.com
+host, ads9-normal.zijieapi.com
+host, ads9-normal-lf.zijieapi.com
+host, ads10-normal.zijieapi.com
+host, ads10-normal-lf.zijieapi.com
 
 # 埋点 / 上报 (介意可注释掉)
 host, mon.toutiaocloud.net
