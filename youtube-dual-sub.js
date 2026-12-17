@@ -37,7 +37,7 @@
     let otherBody = null;
     if (!curIsZh) {
       const tu = new URL(url);
-      tu.searchParams.set("tlang", "zh-Hans");
+      tu.searchParams.set("tlang", "zh-CN");
       otherBody = await fetchBody(tu.toString());
     } else {
       // 当前是中文轨: 查字幕列表找原语言轨再拉取
