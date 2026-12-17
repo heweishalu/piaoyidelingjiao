@@ -1,0 +1,46 @@
+# Meta 全家桶 - Quantumult X
+# Muse / Facebook / Instagram / Threads / Messenger / WhatsApp 全部走 MUSE 组
+# Muse 本体（网页 / App / 连接器授权 / 订阅）
+host-suffix, muse.ai
+host-suffix, meta.ai
+host-suffix, museai.com
+host-suffix, ecto1.ai
+host-suffix, hatch.club
+# Muse 云电脑连接（精确 host 优先于其他规则集的 host-suffix）
+host, hatch.metaaivm.com
+host-suffix, metaaivm.com
+host, graph.facebook.com
+# Meta 账号登录 / Accounts Center / 帮助与订阅
+host-suffix, meta.com
+host-suffix, facebook.com
+host-suffix, facebook.net
+host-suffix, fb.com
+host-suffix, instagram.com
+host-suffix, threads.net
+host-suffix, threads.com
+host-suffix, messenger.com
+# Meta 静态资源 / 图片 / 媒体 CDN
+host-suffix, fbcdn.net
+host-suffix, fbsbx.com
+host-suffix, cdninstagram.com
+# WhatsApp 里的 Muse
+host-suffix, whatsapp.com
+host-suffix, whatsapp.net
+# 第三方登录验证
+host, appleid.apple.com
+host, accounts.google.com
+# Meta IP 段兜底
+ip-cidr, 31.13.64.0/18, no-resolve
+ip-cidr, 66.220.144.0/20, no-resolve
+ip-cidr, 69.63.176.0/20, no-resolve
+ip-cidr, 69.171.224.0/19, no-resolve
+ip-cidr, 74.119.76.0/22, no-resolve
+ip-cidr, 103.4.96.0/22, no-resolve
+ip-cidr, 129.134.0.0/16, no-resolve
+ip-cidr, 157.240.0.0/16, no-resolve
+ip-cidr, 173.252.64.0/18, no-resolve
+ip-cidr, 179.60.192.0/22, no-resolve
+ip-cidr, 185.60.216.0/22, no-resolve
+ip-cidr, 204.15.20.0/22, no-resolve
+ip6-cidr, 2a03:2880::/32, no-resolve
+ip6-cidr, 2620:0:1c00::/40, no-resolve
