@@ -1,7 +1,0 @@
-#!name = X AdBlock
-
-[Script]
-http-response ^https:\/\/x\.com\/(i\/api\/)?graphql\/[^/]+\/(HomeTimeline|HomeLatestTimeline) script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/X/x-adblock.js,requires-body=true,binary-body-mode=false,timeout=10,argument=[{remove_promoted},{remove_ad_carousels},{remove_who_to_follow},{remove_message_prompt},{debug}],tag=X timeline ads
-
-[Mitm]
-hostname = x.com
