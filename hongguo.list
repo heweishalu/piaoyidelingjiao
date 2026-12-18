@@ -65,6 +65,6 @@ host, is-lq.snssdk.com
 host-keyword, applog.fqnovel.com
 host-keyword, -misc.fqnovel.com
 
-# 信息流广告素材伪装域 (随机域名轮换, 端口固定 8889; dest-port 会拒绝所有走 8889 的连接, 正常 App 极少用此端口)
-dest-port, 8889
+# 信息流广告素材伪装域 (随机域名轮换, 端口固定 8889; dst-port 会拒绝所有走 8889 的连接, 正常 App 极少用此端口)
+dst-port, 8889
 host-suffix, kzgrbpzgr.com
