@@ -3,6 +3,7 @@
 # 红果是字节跳动产品, 广告走自家穿山甲 (Pangle) SDK, 与抖音同源
 # 域名清单交叉验证自社区规则: k6nfmm7dbr-commits/hongguo-lite 及番茄小说系去广告规则
 # 编写日期: 2026-12-14
+# v5 2026-12-18: 信息流广告素材走随机域名+8889端口 (x.kzgrbpzgr.com:8889 日志实证, 单次下载12MB), 补端口拒绝与该域。
 # v2 2026-12-17: 补广告视频本体域 -ad.qznovelvod.com (播放中 8s 插播广告漏点, 来源 alanbulan/hongguo-shadowrocket 日志实证)
 #               广告 API 正则补 -lf 变体 (ads3/ads5-normal-lf.zijieapi.com)
 # 引用方式 ([filter_remote], 必须排在 ChinaMax/国内直连规则之前, 否则 snssdk/zijieapi 会先被直连放行):
@@ -63,3 +64,7 @@ host, is.snssdk.com
 host, is-lq.snssdk.com
 host-keyword, applog.fqnovel.com
 host-keyword, -misc.fqnovel.com
+
+# 信息流广告素材伪装域 (随机域名轮换, 端口固定 8889; dest-port 会拒绝所有走 8889 的连接, 正常 App 极少用此端口)
+dest-port, 8889
+host-suffix, kzgrbpzgr.com
