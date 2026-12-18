@@ -70,3 +70,4 @@ host-keyword, -misc.fqnovel.com
 # 主配置 [filter_local] 加 ip-cidr, 180.129.222.0/24, reject (IP 可能轮换, 失效看日志新 IP)
 host-suffix, kzgrbpzgr.com
 host, vas.snssdk.com
+host-suffix, jspcdn.cn
