@@ -69,3 +69,4 @@ host-keyword, -misc.fqnovel.com
 # 注意: QX 无端口规则类型 (dst-port 语法错误, 2026-12-18 实测), 只能按素材服务器 IP 段拦:
 # 主配置 [filter_local] 加 ip-cidr, 180.129.222.0/24, reject (IP 可能轮换, 失效看日志新 IP)
 host-suffix, kzgrbpzgr.com
+host, vas.snssdk.com
