@@ -6,7 +6,7 @@
 #     type: http
 #     behavior: classical
 #     format: yaml
-#     url: https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/tradingview-clash.yaml
+#     url: https://raw.githubusercontent.com/heweishalu/piaoyidelingjiao/main/tradingview/tradingview-clash.yaml
 #     path: ./ruleset/TradingViewAds.yaml
 #     interval: 86400
 # rules:
